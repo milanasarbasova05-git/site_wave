@@ -1,0 +1,42 @@
+# Виртуальное окружение
+venv/
+env/
+djvenv/
+.venv/
+
+# База данных
+db.sqlite3
+db.sqlite3-journal
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Загруженные файлы
+media/
+uploads/
+staticfiles/
+
+# Секреты и настройки
+.env
+.env.local
+.local_settings.py
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Django
+*.log
+*.pot
+*.pyc
+local_settings.py
+
+# Миграции (опционально — обычно не игнорируют)
+# */migrations/*.py
+# !*/migrations/__init__.py
