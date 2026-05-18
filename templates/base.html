@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=6f1cc4f8-a77c-4160-9209-09943ec9b745&lang=ru_RU" type="text/javascript"></script>
+    <meta charset='UTF-8'>
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'main/css/styles.css' %}"  />
+</head>
+<body>
+
+    <ul>
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    {% for m in mainmenu %}
+        <li><a href="{% url m.url_name %}">{{ m.title }}</a></li>
+    {% endfor %}
+    {% if perms.main.add_tariff %}
+    <li><a href="{% url 'add_tariff' %}">Добавить тариф</a></li>
+    {% endif %}
+    {% if user.is_authenticated %}
+        <li class="last"><a href="{% url 'users:profile' %}">{{ user.username }}</a> | <a href="{% url 'users:logout' %}">Выйти</a></li>
+    {% else %}
+        <li class="last"><a href="{% url 'users:login' %}">Войти</a> | <a href="{% url 'users:register' %}">Регистрация</a></li>
+    {% endif %}
+        <li><a href="{% url 'gpt' %}">GPT</a></li>
+</ul>
+    {% load wave_tags %}
+    {% show_categories cat_selected %}
+    {% show_all_tags %}
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

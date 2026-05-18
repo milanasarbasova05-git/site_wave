@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <h1 class="auth-title">{{ title }}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="errorlist">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% if user.photo %}
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="{{ user.photo.url }}" alt="Фото" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;">
+            </div>
+        {% endif %}
+
+        {% for f in form %}
+            <div class="form-group">
+                <label for="{{ f.id_for_label }}">{{ f.label }}:</label>
+                {{ f }}
+                <div class="errorlist">{{ f.errors }}</div>
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="auth-btn">Сохранить</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="{% url 'users:password_change' %}">Сменить пароль</a>
+    </div>
+</div>
+{% endblock %}

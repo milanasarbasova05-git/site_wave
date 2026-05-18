@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ tariff.title }}</h1>
+    {% with tariff.tags.all as tags %}
+    {% if tags %}
+        <p>Теги:
+            {% for tag in tags %}
+                <a>{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+    {% if tariff.photo %}
+        <img src="{{ tariff.photo.url }}" alt="{{ tariff.title }}" style="max-width: 60px;">
+    {% endif %}
+    {% endif %}
+        <p>{{ tariff.description }}</p>
+    {% if tariff.speed %}
+        <p>Скорость: {{ tariff.speed }} Мбит/с</p>
+    {% endif %}
+    {% if tariff.gb %}
+        <p>Гигабайты: {{ tariff.gb }} ГБ</p>
+    {% endif %}
+    {% if tariff.minutes %}
+        <p>Минуты: {{ tariff.minutes }} мин</p>
+    {% endif %}
+    <p>Цена: {{ tariff.price }} руб.</p>
+    <p>Скорость: {{ tariff.speed }}</p>
+    {% if tariff.details %}
+    <h3>Детали тарифа:</h3>
+    <ul>
+        <li>Плата за подключение: {{ tariff.details.connection_fee }} руб.</li>
+        <li>Срок договора: {{ tariff.details.contract_term }} мес.</li>
+        <li>Штраф при расторжении: {{ tariff.details.early_termination_fee }} руб.</li>
+        {% if tariff.details.notes %}
+            <li>Примечания: {{ tariff.details.notes }}</li>
+        {% endif %}
+    </ul>
+{% endif %}
+
+{% endwith %}
+{% endblock %}
+

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h1>{{ title }}</h1>
+    <h2>Наши тарифы</h2>
+    <ul>
+        {% for t in tariffs %}
+            {% if t.is_available %}
+            <li>
+                <div class="article-panel">
+                    <p class="first">Категория: {{ t.cat.name }} | Автор: {{ t.author.username|default:"неизвестен" }}</p>
+                    <p class="last">Обновлён: {{ t.time_update|date:"d-m-Y H:i" }}</p>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    {% if t.photo %}
+                        <img src="{{ t.photo.url }}" alt="{{ t.title }}" style="width: 30px; height: auto; border-radius: 10px;">
+                    {% endif %}
+                    <h3 style="margin: 0;">{{ t.title }}</h3>
+                </div>
+
+                <p>{{ t.description }}</p>
+
+                {% if t.speed %}
+                    <p>Скорость: {{ t.speed }} Мбит/с</p>
+                {% endif %}
+                {% if t.gb %}
+                    <p>Гигабайты: {{ t.gb }} ГБ</p>
+                {% endif %}
+                {% if t.minutes %}
+                    <p>Минуты: {{ t.minutes }} мин</p>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    <p>Цена: {{ t.price }} руб.</p>
+
+                    {% with t.tags.all as tags %}
+                        {% if tags %}
+                            <p>Теги:
+                                {% for tag in tags %}
+                                    <a href="{{ tag.get_absolute_url }}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            </p>
+                        {% endif %}
+                    {% endwith %}
+
+                    <p><a href="{{ t.get_absolute_url }}">Подробнее о тарифе</a></p>
+                {% else %}
+                    <p><em>Цена и детали скрыты. <a href="{% url 'users:login' %}">Войдите</a> для просмотра</em></p>
+                {% endif %}
+
+                {% if not forloop.last %}
+                <hr>
+                {% endif %}
+            </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+
+{% endblock %}

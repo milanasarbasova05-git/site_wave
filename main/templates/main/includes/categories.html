@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<ul>
+    <li><a href="{% url 'home' %}">Все категории</a></li>
+    {% for cat in cats %}
+        {% if cat.id == cat_selected %}
+            <li class="selected">{{ cat.name }}</li>
+        {% else %}
+            <li><a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a></li>
+        {% endif %}
+    {% endfor %}
+</ul>
+</body>
+</html>

@@ -1,0 +1,210 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #faf7f2;
+    color: #8b7a6b;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+    background: #e8e0d5;
+    padding: 15px 25px;
+    border-radius: 40px;
+    margin-bottom: 30px;
+}
+
+ul a {
+    color: #8b7a6b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+ul a:hover {
+    color: #b99a7e;
+}
+
+h1, h2 {
+    color: #8b7a6b;
+    font-weight: 300;
+}
+
+.tariff-list {
+    list-style: none;
+    padding: 0;
+}
+
+.tariff-list li {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #f0e9e0;
+}
+
+.price {
+    color: #b99a7e;
+    font-weight: 600;
+    font-size: 1.2em;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #f0e9e0;
+    margin: 20px 0;
+}
+
+.form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #e0d6c8;
+    border-radius: 8px;
+    background: #fefcf8;
+}
+
+.form-label {
+    font-weight: bold;
+    color: #8b7a6b;
+}
+
+.form-error {
+    color: #b85c4a;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.about-content {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid #f0e9e0;
+}
+
+.upload-section {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid #f0e9e0;
+}
+
+.upload-section h2 {
+    margin-top: 0;
+}
+
+.upload-btn {
+    background: #c2a87d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.upload-btn:hover {
+    background: #a88d62;
+}
+
+.back-btn {
+    background: #e8e0d5;
+    color: #8b7a6b;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.back-btn:hover {
+    background: #ddd0c0;
+}
+
+/* Формы авторизации, регистрации, профиля */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border-top: 4px solid #c2a87d;
+}
+
+.auth-title {
+    text-align: center;
+    color: #8b7a6b;
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: 300;
+}
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #8b7a6b;
+    font-weight: 500;
+}
+
+.auth-form input, .auth-form select, .auth-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e0d6c8;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #fefcf8;
+    box-sizing: border-box;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: #c2a87d;
+    background: white;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: #c2a87d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.auth-btn:hover {
+    background: #a88d62;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-links a {
+    color: #c2a87d;
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.errorlist {
+    color: #b85c4a;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+    font-size: 14px;
+}

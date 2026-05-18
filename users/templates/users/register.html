@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <h1 class="auth-title">Регистрация</h1>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="errorlist">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for f in form %}
+            <div class="form-group">
+                <label for="{{ f.id_for_label }}">{{ f.label }}:</label>
+                {{ f }}
+                <div class="errorlist">{{ f.errors }}</div>
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="auth-btn">Регистрация</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="{% url 'users:login' %}">Уже есть аккаунт? Войти</a>
+    </div>
+</div>
+{% endblock %}
